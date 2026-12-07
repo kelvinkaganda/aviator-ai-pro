@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b10">
+  <meta name="description" content="Aviator AI Pro — screenshot-based historical multiplier analyzer.">
+  <title>AVIATOR AI PRO</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">A</div>
+    <div><div class="brand">AVIATOR <span>AI PRO</span></div><div class="tagline">HISTORICAL TREND ANALYZER</div></div>
+    <span class="status"><i></i> ANALYZER READY</span>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">SCREENSHOT • STATISTICS • INSIGHTS</div>
+      <h1>Understand the <span>history.</span></h1>
+      <p>Upload a screenshot of completed rounds. Extract the visible multipliers and explore what the historical data actually shows.</p>
+      <div class="notice"><b>Reality check:</b> Aviator outcomes are designed to be unpredictable. This tool analyzes past results; it cannot know or guarantee the next crash multiplier.</div>
+    </section>
+
+    <section class="panel upload-panel">
+      <div class="section-head"><div><div class="eyebrow">01 / IMPORT DATA</div><h2>Upload trend screenshot</h2></div><span class="step">01</span></div>
+      <label class="dropzone" for="imageInput" id="dropzone">
+        <div class="upload-icon">↑</div>
+        <strong>Choose a screenshot</strong>
+        <span>PNG, JPG or WEBP • Use a clear history screenshot</span>
+        <span class="choose">SELECT IMAGE</span>
+      </label>
+      <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+      <div id="previewWrap" class="preview-wrap hidden">
+        <img id="preview" alt="Uploaded screenshot preview">
+        <div class="preview-meta"><b id="fileName">Screenshot</b><button class="text-button" id="removeImage">Remove</button></div>
+      </div>
+      <div class="actions">
+        <button class="primary" id="scanBtn" disabled>SCAN SCREENSHOT</button>
+        <span id="scanStatus" class="muted">Select an image to begin.</span>
+      </div>
+      <div class="progress hidden" id="progress"><div id="progressBar"></div></div>
+      <p class="small muted">OCR runs in your browser using Tesseract.js. Check the extracted values before analyzing; image recognition can make mistakes.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><div><div class="eyebrow">02 / VERIFY DATA</div><h2>Detected multipliers</h2></div><span class="step">02</span></div>
+      <p class="muted small">Values are in x multipliers. Edit, add or remove values to correct recognition.</p>
+      <textarea id="valuesInput" rows="4" placeholder="Example: 1.24, 2.10, 1.03, 5.60, 1.78"></textarea>
+      <div class="row-between">
+        <span class="small muted" id="countLabel">0 values entered</span>
+        <button class="primary" id="analyzeBtn">ANALYZE HISTORY</button>
+      </div>
+      <div class="quick-add">
+        <input id="singleValue" type="number" min="1" step="0.01" placeholder="Add multiplier, e.g. 2.35">
+        <button class="secondary" id="addValueBtn">ADD VALUE</button>
+        <button class="text-button" id="clearBtn">Clear all</button>
+      </div>
+    </section>
+
+    <section id="results" class="hidden">
+      <div class="section-head result-heading"><div><div class="eyebrow">03 / HISTORICAL REPORT</div><h2>Your analysis</h2></div><span class="step">03</span></div>
+      <div class="stats-grid">
+        <article class="stat"><span>ROUNDS READ</span><strong id="rounds">—</strong><small>Verified values</small></article>
+        <article class="stat"><span>AVERAGE</span><strong id="average">—</strong><small>Mean multiplier</small></article>
+        <article class="stat"><span>MEDIAN</span><strong id="median">—</strong><small>Middle value</small></article>
+        <article class="stat"><span>HIGHEST</span><strong id="highest">—</strong><small>In this sample</small></article>
+      </div>
+      <div class="panel chart-panel">
+        <div class="section-head"><div><div class="eyebrow">DISTRIBUTION</div><h2>Multiplier ranges</h2></div></div>
+        <canvas id="distributionChart" height="120"></canvas>
+      </div>
+      <div class="panel">
+        <div class="eyebrow">OBSERVED FREQUENCIES</div><h2>How often thresholds appeared</h2>
+        <div id="thresholdRows" class="thresholds"></div>
+        <p class="small muted">These are percentages within your uploaded sample, not forecasts or guaranteed probabilities for the next round.</p>
+      </div>
+      <div class="panel insight-panel">
+        <div class="eyebrow">STATISTICAL NOTES</div><h2>What the data says</h2>
+        <ul id="insights"></ul>
+      </div>
+      <div class="panel">
+        <div class="section-head"><div><div class="eyebrow">ROUND-BY-ROUND</div><h2>Extracted values</h2></div><button class="text-button" id="exportBtn">Export CSV ↓</button></div>
+        <div id="valuesList" class="values-list"></div>
+      </div>
+      <div class="disclaimer">No next-round prediction is provided. Past outcomes do not establish a reliable edge in a random or provably-fair game. Do not use these statistics as betting advice.</div>
+    </section>
+
+    <footer>AVIATOR AI PRO <span>•</span> Browser-based historical analysis</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

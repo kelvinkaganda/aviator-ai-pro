@@ -1,0 +1,9 @@
+{
+  "name": "AVIATOR AI PRO",
+  "short_name": "Aviator AI",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090b10",
+  "theme_color": "#090b10",
+  "icons": []
+}
